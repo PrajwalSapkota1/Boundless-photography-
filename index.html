@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boundless Moments|| Photography</title>
+    <style>
+      /* Global Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* General Styles */
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #27272c; /* Dark Background */
+        color: #e0e0e0; /* Light Text */
+        line-height: 1.6;
+      }
+
+      /* Navbar Styling */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 30px;
+        background-color: #181f39; /* Dark Gray */
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #ff4081; /* Vibrant Pink */
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links li a {
+        color: #e0e0e0;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .nav-links li a:hover {
+        background-color: #ff4081; /* Vibrant Pink */
+        color: #121212; /* Dark Background */
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger .bar {
+        width: 25px;
+        height: 3px;
+        background-color: #e0e0e0;
+        margin: 4px 0;
+        transition: all 0.3s;
+      }
+
+      /* Home Content Styling */
+      .home-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 60px 100px;
+        background-color: #181f39; /* Slightly Lighter Dark */
+        border-radius: 15px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        margin: 20px;
+        animation: fadeInUp 1s ease-out, slideInLeft 1s ease-out;
+      }
+
+      .text-content {
+        max-width: 50%;
+        animation: fadeInLeft 1s ease-out;
+      }
+
+      .text-content h1 {
+        font-size: 3rem;
+        color: #ff4081; /* Vibrant Pink */
+        margin-bottom: 25px;
+      }
+
+      .text-content p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: #b0b0b0; /* Light Gray */
+      }
+
+      .text-content .btn {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        color: #121212; /* Dark Background */
+        background-color: #ff4081; /* Vibrant Pink */
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s, transform 0.3s;
+        animation: bounceIn 1s ease-out;
+      }
+
+      .text-content .btn:hover {
+        background-color: #ff80ab; /* Brighter Pink */
+        transform: scale(1.05);
+      }
+
+      .image-content {
+        max-width: 40%;
+        text-align: right;
+        animation: fadeInRight 1s ease-out;
+      }
+
+      .image-content img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+      }
+
+      .image-content img:hover {
+        transform: scale(1.05);
+      }
+
+      /* Footer Styling */
+      footer {
+        background-color: #181f39;
+        color: #e0e0e0;
+        text-align: center;
+        padding: 15px;
+        font-size: 14px;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .home-content {
+          flex-direction: column;
+          padding: 40px 20px;
+        }
+
+        .text-content,
+        .image-content {
+          max-width: 100%;
+          text-align: center;
+        }
+
+        .image-content {
+          margin-top: 20px;
+        }
+
+        .text-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .text-content p {
+          font-size: 1.1rem;
+        }
+
+        .text-content .btn {
+          font-size: 1rem;
+          padding: 10px 25px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          position: absolute;
+          top: 60px;
+          right: 20px;
+          background-color: #1e1e1e;
+          width: 200px;
+          flex-direction: column;
+          align-items: center;
+          display: none;
+          padding: 15px;
+          border-radius: 5px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .hamburger.active .bar:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .home-content {
+          padding: 20px 10px;
+        }
+
+        .text-content h1 {
+          font-size: 2rem;
+        }
+
+        .text-content p {
+          font-size: 1rem;
+        }
+
+        .text-content .btn {
+          font-size: 0.9rem;
+          padding: 8px 20px;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">Boundless Memories</div>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./resume.html">Resume</a></li>
+        <li><a href="./services.html">Services</a></li>
+        <li><a href="./portfolio.php">Portfolio</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        <li><a href="./login.html">Admin Page</a></li>
+      </ul>
+      <div class="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </nav>
+
+    <section id="home" class="home-content">
+      <div class="text-content">
+        <h1>Welcome to Boundless Moments Photography</h1>
+        <p>
+          At Boundless Memories, we capture moments that last a lifetime. As a
+          team of passionate photographers, we have been transforming visions
+          into reality for the past few years. Our portfolio showcases our
+          dedication to the art of photography, from weddings and events to
+          portraits and commercial projects.
+        </p>
+        <p>
+          We believe in telling stories through our lens, and our work reflects
+          the skills and experiences we’ve gathered over the years. Explore our
+          gallery, learn about our journey, and feel free to get in touch with
+          us for collaborations or bookings.
+        </p>
+        <a href="#gallery" class="btn">View Our Work</a>
+      </div>
+      <div class="image-content">
+        <img src="imagess/Boundless-banner.png" alt="Boundless photography" />
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Boundless Moments Photography. All rights reserved.</p>
+    </footer>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
